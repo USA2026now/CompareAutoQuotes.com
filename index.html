@@ -4,41 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f2a4a">
 <meta name="description" content="Compare auto insurance quotes from licensed agents and carriers. Free, with no obligation to buy. U.S. drivers 18+.">
-<title>Compare Auto Insurance Quotes Before You Renew</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3d66'/%3E%3Cpath d='M7 17l6 6 12-12' fill='none' stroke='%23ffc21a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>CompareAutoQuotes.com | Compare Auto Insurance Quotes Before You Renew</title>
 <style>
 :root{
-  --navy:#0f2a4a;
-  --navy-2:#1d3d66;
-  --sun:#ffc21a;
-  --sun-d:#e5a800;
-  --paper:#fafaf7;
-  --ink:#16212f;
-  --mute:#55627a;
-  --line:#dfe3ea;
-  --safe-b:env(safe-area-inset-bottom,0px);
-  --safe-t:env(safe-area-inset-top,0px);
+  --navy:#0f2a4a;--navy-2:#1d3d66;--sun:#ffc21a;--sun-d:#e5a800;
+  --paper:#fafaf7;--ink:#16212f;--mute:#55627a;--line:#dfe3ea;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root{--paper:#101822;--ink:#eaf0f8;--mute:#a4b1c6;--line:#26334a}
-}
+@media (prefers-color-scheme:dark){:root{--paper:#101822;--ink:#eaf0f8;--mute:#a4b1c6;--line:#26334a}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(84px + var(--safe-b))}
+body:has(dialog[open]){overflow:hidden}
 a{color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 20px}
 
+/* Header */
+.top{background:var(--navy);padding:calc(12px + var(--safe-t)) 0 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em;min-width:0;text-decoration:none}
+.wm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wm small{font-size:.78em;font-weight:600;color:#9fb4d3;letter-spacing:0}
+.mark{flex:none;width:32px;height:32px;display:block}
+.pill{flex:none;font-size:13px;color:var(--navy);background:var(--sun);font-weight:700;padding:5px 11px;border-radius:99px}
+
 /* Hero */
-.hero{background:var(--navy);color:#fff;padding:calc(28px + var(--safe-t)) 0 0;position:relative;overflow:hidden}
+.hero{background:var(--navy);color:#fff;padding-top:26px}
 .hero .wrap{padding-bottom:44px}
-.tag{font-size:14px;color:#b9c8df;margin:0 0 18px}
+.tag{font-size:14px;color:#b9c8df;margin:0 0 16px}
 h1{font-size:clamp(32px,9vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 16px}
 .sub{font-size:18px;color:#d6e0ef;margin:0 0 26px;max-width:34em}
 .btn{display:block;text-align:center;background:var(--sun);color:#111;font-weight:800;font-size:19px;text-decoration:none;padding:17px 22px;border-radius:12px;border:0;box-shadow:0 3px 0 var(--sun-d)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-d)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7db4ff;outline-offset:3px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #7db4ff;outline-offset:3px}
 .micro{font-size:14px;color:#b9c8df;margin:12px 0 0;text-align:center}
-/* the road: one memorable element, pure CSS */
 .road{height:14px;background:var(--navy-2);position:relative}
 .road::after{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:repeating-linear-gradient(90deg,var(--sun) 0 28px,transparent 28px 52px)}
 
@@ -52,34 +55,55 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 16px}
 .steps li:last-child::after{display:none}
 .steps b{display:block}
 .steps span{color:var(--mute);font-size:16px}
-
 .note{border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:8px;padding:14px 16px;font-size:16px}
-.note p{margin:0}
-.note p+p{margin-top:8px}
-
+.note p{margin:0}.note p+p{margin-top:8px}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:400;font-size:22px;line-height:1}
 details[open] summary::after{content:"\2212"}
 details p{margin:10px 0 0;color:var(--mute);font-size:16px}
-
 .cta2{padding:26px 0 8px}
+.cta2 .micro{color:var(--mute)}
 
+/* Footer */
 footer{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;line-height:1.6;color:var(--mute)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
 footer p{margin:0 0 10px}
+.lnk{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 
-/* Sticky bar (mobile-first) */
+/* Sticky CTA */
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--safe-b))}
 .bar .btn{padding:14px 18px;font-size:18px}
 @media (min-width:760px){.bar{display:none}body{padding-bottom:0}.btn{max-width:360px}.micro{text-align:left}}
+
+/* Popups */
+dialog{width:min(640px,calc(100% - 24px));max-height:88vh;max-height:88dvh;border:0;border-radius:14px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45);overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(8,16,28,.68)}
+.d-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.d-head h2{margin:0;font-size:20px}
+.x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.d-body{overflow:auto;padding:6px 20px 24px;font-size:15.5px;line-height:1.6;-webkit-overflow-scrolling:touch}
+.d-body h3{font-size:16.5px;margin:22px 0 6px}
+.d-body p,.d-body ul{margin:0 0 10px}
+.d-body ul{padding-left:20px}
+.d-body li{margin-bottom:4px}
+.d-body .date{color:var(--mute);font-size:14px;margin-top:14px}
+.d-body .btn{display:inline-block;font-size:16px;padding:12px 18px;margin-top:6px;max-width:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d3d66"/><path d="M7 17l6 6 12-12" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">CompareAutoQuotes<small>.com</small></span></div>
+    <span class="pill">Free to compare</span>
+  </div>
+</header>
+
+<div class="hero">
   <div class="wrap">
     <p class="tag">For U.S. drivers, 18 and older</p>
     <h1>Before you renew your car insurance, compare quotes.</h1>
@@ -88,7 +112,7 @@ footer p{margin:0 0 10px}
     <p class="micro">Takes a few minutes. No obligation.</p>
   </div>
   <div class="road" aria-hidden="true"></div>
-</header>
+</div>
 
 <main class="wrap">
 
@@ -110,31 +134,16 @@ footer p{margin:0 0 10px}
 
   <section class="cta2">
     <a class="btn" data-go href="https://YOUR-TRACKING-DOMAIN/?oid=10268&amp;affid=YOUR_AFFID">Get my quotes</a>
-    <p class="micro" style="color:var(--mute)">Free to use. U.S. residents only.</p>
+    <p class="micro">Free to use. U.S. residents only.</p>
   </section>
 
   <section>
     <h2>Common questions</h2>
-    <details>
-      <summary>Is this really free?</summary>
-      <p>Yes. Comparing quotes through this service costs you nothing.</p>
-    </details>
-    <details>
-      <summary>Do I have to buy a policy?</summary>
-      <p>No. You&rsquo;re under no obligation to purchase anything you are offered.</p>
-    </details>
-    <details>
-      <summary>Who am I dealing with?</summary>
-      <p>This is an independent quote-comparison service, not an insurance company and not a government agency. Quotes come from licensed agents or carriers in a partner network.</p>
-    </details>
-    <details>
-      <summary>Will I get calls or emails?</summary>
-      <p>You may. Agents or carriers use the contact details you submit to send you quotes.</p>
-    </details>
-    <details>
-      <summary>Is it available in every state?</summary>
-      <p>Not always. Availability and rates vary by state and by driver.</p>
-    </details>
+    <details><summary>Is this really free?</summary><p>Yes. Comparing quotes through this service costs you nothing.</p></details>
+    <details><summary>Do I have to buy a policy?</summary><p>No. You&rsquo;re under no obligation to purchase anything you are offered.</p></details>
+    <details><summary>Who am I dealing with?</summary><p>This is an independent quote-comparison service, not an insurance company and not a government agency. Quotes come from licensed agents or carriers in a partner network.</p></details>
+    <details><summary>Will I get calls or emails?</summary><p>You may. Agents or carriers use the contact details you submit to send you quotes.</p></details>
+    <details><summary>Is it available in every state?</summary><p>Not always. Availability and rates vary by state and by driver.</p></details>
   </section>
 
 </main>
@@ -142,14 +151,14 @@ footer p{margin:0 0 10px}
 <footer>
   <div class="wrap">
     <nav aria-label="Legal">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms &amp; Conditions</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/do-not-sell.html">Do Not Sell or Share My Personal Information</a>
+      <button class="lnk" data-modal="privacy">Privacy Policy</button>
+      <button class="lnk" data-modal="terms">Terms &amp; Conditions</button>
+      <button class="lnk" data-modal="contact">Contact</button>
+      <button class="lnk" data-modal="optout">Do Not Sell or Share My Personal Information</button>
     </nav>
-    <p>This website is an independent advertising and quote-comparison resource. It is not an insurance company, agent, or carrier, and is not affiliated with or endorsed by any government agency. Quotes are provided by licensed insurance agents or carriers in a partner network.</p>
+    <p>This is an advertisement. This website is an independent quote-comparison resource. It is not an insurance company, agent, or carrier, and is not affiliated with or endorsed by any government agency. Quotes are provided by licensed insurance agents or carriers in a partner network.</p>
     <p>Savings, rates and availability vary by driver and by state and are not guaranteed. Not available in all states. You are under no obligation to purchase any insurance offered to you. For U.S. residents 18 and older only.</p>
-    <p>&copy; 2026 YOUR COMPANY NAME. All rights reserved.</p>
+    <p>&copy; 2026 <span data-c="company">CompareAutoQuotes.com</span>. All rights reserved.</p>
   </div>
 </footer>
 
@@ -157,14 +166,176 @@ footer p{margin:0 0 10px}
   <a class="btn" data-go href="https://YOUR-TRACKING-DOMAIN/?oid=10268&amp;affid=YOUR_AFFID">Compare auto quotes</a>
 </div>
 
+<!-- ============ POPUP: PRIVACY POLICY ============ -->
+<dialog id="privacy" aria-labelledby="t-privacy">
+  <div class="d-head"><h2 id="t-privacy">Privacy Policy</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="d-body">
+    <p class="date">Last updated: <span data-c="updated">November 27, 2026</span></p>
+    <p><span data-c="company">CompareAutoQuotes.com</span> (&ldquo;we,&rdquo; &ldquo;us&rdquo;) runs this website, an independent resource that helps U.S. drivers find auto insurance quote providers. This policy explains what information we handle and your choices.</p>
+
+    <h3>1. Information we collect</h3>
+    <ul>
+      <li><b>On this website:</b> We do not ask for, or collect, your name, address, phone number, date of birth or any other personal details. This site has no forms, no accounts, and no analytics or advertising scripts of its own.</li>
+      <li><b>Technical data:</b> Like most websites, our hosting provider may automatically log your IP address, browser type, device type, pages requested and the date and time of your visit, for security and basic operation.</li>
+      <li><b>Click data:</b> When you tap a &ldquo;Compare&rdquo; button, we send you to our partner through an affiliate tracking system. That system records the click (time, IP address, device and browser type, and a source tag) so referrals can be counted and fraud can be detected.</li>
+      <li><b>Information you enter on the partner&rsquo;s form:</b> The quote form is hosted by our partner, not by us. What you type there goes to that partner and its network of licensed agents and carriers, and is handled under the privacy policy shown on that page. We do not receive or store it.</li>
+    </ul>
+
+    <h3>2. How we use information</h3>
+    <ul>
+      <li>To operate and secure this website.</li>
+      <li>To count referrals, measure which sources work, and prevent fraud or abuse.</li>
+      <li>To respond to your requests and comply with the law.</li>
+    </ul>
+
+    <h3>3. Selling and sharing</h3>
+    <p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising. We use service providers (such as website hosting and affiliate tracking) who handle limited technical data on our behalf. We may disclose information if required by law or to protect our rights.</p>
+
+    <h3>4. Cookies</h3>
+    <p>This website does not set cookies. When you click through to our partner, the tracking system or the partner&rsquo;s site may set its own cookies or identifiers under its own policies.</p>
+
+    <h3>5. Retention and security</h3>
+    <p>We keep technical and click data only as long as needed for the purposes above or as the law requires. We use reasonable safeguards, but no method of transmission or storage is completely secure.</p>
+
+    <h3>6. Your privacy rights</h3>
+    <p>Depending on where you live (for example, California and other U.S. states with privacy laws), you may have the right to know what personal information we hold about you, to request that we delete or correct it, to opt out of any sale or sharing, and not to be treated unfairly for using these rights. To make a request, <button class="lnk" data-modal="optout">use our opt-out page</button> or email <a data-mail>support@compareautoquotes.com</a>. We may need to verify your identity, and we aim to respond within 45 days. We honor the Global Privacy Control signal. For information you gave to our partner, please contact that partner directly.</p>
+
+    <h3>7. Children</h3>
+    <p>This website is for U.S. residents 18 and older. We do not knowingly collect information from anyone under 18.</p>
+
+    <h3>8. Changes</h3>
+    <p>We may update this policy. The &ldquo;Last updated&rdquo; date above shows the latest version.</p>
+
+    <h3>9. Contact</h3>
+    <p><span data-c="company">CompareAutoQuotes.com</span><br><span data-c="address">YOUR ADDRESS</span><br><a data-mail>support@compareautoquotes.com</a></p>
+  </div>
+</dialog>
+
+<!-- ============ POPUP: TERMS ============ -->
+<dialog id="terms" aria-labelledby="t-terms">
+  <div class="d-head"><h2 id="t-terms">Terms &amp; Conditions</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="d-body">
+    <p class="date">Last updated: <span data-c="updated">November 27, 2026</span></p>
+    <p>By using this website, you agree to these terms. If you do not agree, please do not use the site.</p>
+
+    <h3>1. What this site is</h3>
+    <p><span data-c="company">CompareAutoQuotes.com</span> is an independent advertising and quote-comparison resource. We are not an insurance company, insurance agent, broker or carrier, we do not issue policies or give insurance, legal or financial advice, and we are not affiliated with or endorsed by any government agency.</p>
+
+    <h3>2. Eligibility</h3>
+    <p>You must be a U.S. resident and at least 18 years old to use this site and the services it links to.</p>
+
+    <h3>3. No guarantees</h3>
+    <p>Quotes, rates, savings, coverage and availability are provided by third parties, vary by driver and by state, and are not guaranteed. Any mention of savings is general and not a promise of the amount you will save or that you will qualify.</p>
+
+    <h3>4. Third-party sites and contact</h3>
+    <p>Our buttons lead to websites run by third parties. Their content, terms and privacy practices are their own, and we are not responsible for them. If you submit your details there, licensed agents or carriers may contact you as described on that site. You are under no obligation to purchase any product or service offered to you.</p>
+
+    <h3>5. Acceptable use</h3>
+    <p>You agree not to submit false information, use bots, scripts, proxies or VPNs to generate clicks or forms, interfere with the site, or use it for any unlawful purpose.</p>
+
+    <h3>6. Intellectual property</h3>
+    <p>The site&rsquo;s design and text belong to us or our licensors. You may not copy or reuse them without permission.</p>
+
+    <h3>7. Disclaimer of warranties</h3>
+    <p>The site is provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without warranties of any kind, express or implied, including accuracy, availability or fitness for a particular purpose.</p>
+
+    <h3>8. Limitation of liability</h3>
+    <p>To the fullest extent allowed by law, we are not liable for any indirect, incidental, special or consequential damages, or for any loss arising from your use of this site or any third-party site or service reached through it.</p>
+
+    <h3>9. Governing law</h3>
+    <p>These terms are governed by the laws of the State of <span data-c="state">YOUR STATE</span>, without regard to conflict-of-law rules.</p>
+
+    <h3>10. Changes</h3>
+    <p>We may update these terms at any time. Continued use of the site means you accept the updated terms.</p>
+
+    <h3>11. Related policies and contact</h3>
+    <p>Please read our <button class="lnk" data-modal="privacy">Privacy Policy</button>. Questions: <a data-mail>support@compareautoquotes.com</a>.</p>
+  </div>
+</dialog>
+
+<!-- ============ POPUP: DO NOT SELL OR SHARE ============ -->
+<dialog id="optout" aria-labelledby="t-optout">
+  <div class="d-head"><h2 id="t-optout">Do Not Sell or Share My Personal Information</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="d-body">
+    <p class="date">Last updated: <span data-c="updated">November 27, 2026</span></p>
+    <p>Residents of California and some other states have the right to opt out of the &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; of their personal information.</p>
+
+    <h3>Our practice</h3>
+    <p><span data-c="company">CompareAutoQuotes.com</span> does not sell personal information and does not share it for cross-context behavioral advertising. This website does not collect your name, contact details or other personal information, and it does not set cookies.</p>
+
+    <h3>Opt-out signals</h3>
+    <p>We treat a browser Global Privacy Control (GPC) signal as a request to opt out.</p>
+
+    <h3>Make a request</h3>
+    <p>To submit an opt-out, access, correction or deletion request, email us and include the device or browser you used when you visited. You may also use an authorized agent.</p>
+    <p><a class="btn" data-mail data-subject="Privacy request">Email a privacy request</a></p>
+
+    <h3>Information you gave to our partner</h3>
+    <p>Details you enter on the partner&rsquo;s quote form are handled by that partner and its network. To opt out of how they use or share that information, please use the privacy choices provided on their site.</p>
+    <p>See our <button class="lnk" data-modal="privacy">Privacy Policy</button> for more.</p>
+  </div>
+</dialog>
+
+<!-- ============ POPUP: CONTACT ============ -->
+<dialog id="contact" aria-labelledby="t-contact">
+  <div class="d-head"><h2 id="t-contact">Contact Us</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="d-body">
+    <p>Questions about this website, our policies, or a privacy request? Reach us here.</p>
+    <h3>Email</h3>
+    <p><a data-mail>support@compareautoquotes.com</a></p>
+    <h3>Mailing address</h3>
+    <p><span data-c="company">CompareAutoQuotes.com</span><br><span data-c="address">YOUR ADDRESS</span></p>
+    <h3>Please note</h3>
+    <p>We are a quote-comparison resource, not an insurer. We cannot see or change quotes, policies or accounts. For questions about a quote or policy, please contact the agent or carrier who reached out to you.</p>
+    <p>We usually reply within 2 business days.</p>
+  </div>
+</dialog>
+
 <script>
-/* Appends a sub ID to every button. Use page.html?s=ig_renewal to tag the source. */
+/* ===== EDIT ONLY THIS BLOCK ===== */
+var CONFIG={
+  company:"CompareAutoQuotes.com",
+  email:"support@compareautoquotes.com",
+  address:"YOUR STREET ADDRESS, CITY, STATE ZIP",
+  state:"YOUR STATE",
+  updated:"November 27, 2026",
+  link:"https://YOUR-TRACKING-DOMAIN/?oid=10268&affid=YOUR_AFFID",
+  defaultSub:"ig_renewal"
+};
+/* ================================ */
 (function(){
-  var q=new URLSearchParams(location.search);
-  var s=(q.get("s")||"ig_renewal").replace(/[^\w-]/g,"").slice(0,40);
-  document.querySelectorAll("a[data-go]").forEach(function(a){
-    a.href=a.getAttribute("href")+"&sub1="+encodeURIComponent(s);
+  var d=document;
+  // Fill text fields
+  d.querySelectorAll("[data-c]").forEach(function(el){var v=CONFIG[el.getAttribute("data-c")];if(v)el.textContent=v;});
+  // Email links
+  d.querySelectorAll("a[data-mail]").forEach(function(a){
+    var s=a.getAttribute("data-subject");
+    a.href="mailto:"+CONFIG.email+(s?"?subject="+encodeURIComponent(s):"");
+    if(!a.classList.contains("btn"))a.textContent=CONFIG.email;
   });
+  // Tracking links with sub ID (use ?s=ig_tag on the page URL to tag a source)
+  var q=new URLSearchParams(location.search);
+  var sub=(q.get("s")||CONFIG.defaultSub).replace(/[^\w-]/g,"").slice(0,40);
+  var url=CONFIG.link+(CONFIG.link.indexOf("?")>-1?"&":"?")+"sub1="+encodeURIComponent(sub);
+  d.querySelectorAll("a[data-go]").forEach(function(a){a.href=url;});
+  if(/YOUR/.test(CONFIG.link))console.warn("Set CONFIG.link to your real tracking link.");
+  // Popups
+  function closeAll(){d.querySelectorAll("dialog[open]").forEach(function(m){m.close?m.close():m.removeAttribute("open");});}
+  function openM(id){
+    var m=d.getElementById(id);if(!m)return;
+    closeAll();
+    if(m.showModal)m.showModal();else m.setAttribute("open","");
+    var b=m.querySelector(".d-body");if(b)b.scrollTop=0;
+  }
+  d.addEventListener("click",function(e){
+    var t=e.target.closest("[data-modal]");
+    if(t){e.preventDefault();openM(t.getAttribute("data-modal"));return;}
+    if(e.target.closest("[data-close]")){closeAll();return;}
+    if(e.target.tagName==="DIALOG")closeAll(); // click on backdrop
+  });
+  // Direct links: yourdomain.com/#privacy opens the popup
+  var h=location.hash.slice(1);
+  if(h&&d.getElementById(h)&&d.getElementById(h).tagName==="DIALOG")openM(h);
 })();
 </script>
 </body>
