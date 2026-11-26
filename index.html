@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Compare auto insurance quotes from licensed agents and carriers. Free, with no obligation to buy. U.S. drivers 18+.">
+<title>Compare Auto Insurance Quotes Before You Renew</title>
+<style>
+:root{
+  --navy:#0f2a4a;
+  --navy-2:#1d3d66;
+  --sun:#ffc21a;
+  --sun-d:#e5a800;
+  --paper:#fafaf7;
+  --ink:#16212f;
+  --mute:#55627a;
+  --line:#dfe3ea;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101822;--ink:#eaf0f8;--mute:#a4b1c6;--line:#26334a}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(84px + var(--safe-b))}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:calc(28px + var(--safe-t)) 0 0;position:relative;overflow:hidden}
+.hero .wrap{padding-bottom:44px}
+.tag{font-size:14px;color:#b9c8df;margin:0 0 18px}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 16px}
+.sub{font-size:18px;color:#d6e0ef;margin:0 0 26px;max-width:34em}
+.btn{display:block;text-align:center;background:var(--sun);color:#111;font-weight:800;font-size:19px;text-decoration:none;padding:17px 22px;border-radius:12px;border:0;box-shadow:0 3px 0 var(--sun-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-d)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7db4ff;outline-offset:3px}
+.micro{font-size:14px;color:#b9c8df;margin:12px 0 0;text-align:center}
+/* the road: one memorable element, pure CSS */
+.road{height:14px;background:var(--navy-2);position:relative}
+.road::after{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:repeating-linear-gradient(90deg,var(--sun) 0 28px,transparent 28px 52px)}
+
+/* Sections */
+section{padding:34px 0 6px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:16px}
+
+.note{border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:8px;padding:14px 16px;font-size:16px}
+.note p{margin:0}
+.note p+p{margin-top:8px}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;color:var(--mute);font-size:16px}
+
+.cta2{padding:26px 0 8px}
+
+footer{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;line-height:1.6;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
+footer p{margin:0 0 10px}
+
+/* Sticky bar (mobile-first) */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--safe-b))}
+.bar .btn{padding:14px 18px;font-size:18px}
+@media (min-width:760px){.bar{display:none}body{padding-bottom:0}.btn{max-width:360px}.micro{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="tag">For U.S. drivers, 18 and older</p>
+    <h1>Before you renew your car insurance, compare quotes.</h1>
+    <p class="sub">Answer one short form. Licensed agents or carriers in our network may contact you with quotes. It&rsquo;s free, and you&rsquo;re never required to buy.</p>
+    <a class="btn" data-go href="https://YOUR-TRACKING-DOMAIN/?oid=10268&amp;affid=YOUR_AFFID">Compare auto quotes</a>
+    <p class="micro">Takes a few minutes. No obligation.</p>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Fill out one short form</b><span>Your ZIP code, a few details about you, and how to reach you.</span></li>
+      <li><b>Get matched</b><span>We connect you with licensed agents or carriers in your area.</span></li>
+      <li><b>Review and decide</b><span>Compare the quotes they send. Buy only if one is right for you.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="note">
+      <p><b>What to expect</b></p>
+      <p>After you submit the form, licensed agents or carriers may contact you by phone or email with quotes. Rates and availability vary by driver and by state.</p>
+    </div>
+  </section>
+
+  <section class="cta2">
+    <a class="btn" data-go href="https://YOUR-TRACKING-DOMAIN/?oid=10268&amp;affid=YOUR_AFFID">Get my quotes</a>
+    <p class="micro" style="color:var(--mute)">Free to use. U.S. residents only.</p>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details>
+      <summary>Is this really free?</summary>
+      <p>Yes. Comparing quotes through this service costs you nothing.</p>
+    </details>
+    <details>
+      <summary>Do I have to buy a policy?</summary>
+      <p>No. You&rsquo;re under no obligation to purchase anything you are offered.</p>
+    </details>
+    <details>
+      <summary>Who am I dealing with?</summary>
+      <p>This is an independent quote-comparison service, not an insurance company and not a government agency. Quotes come from licensed agents or carriers in a partner network.</p>
+    </details>
+    <details>
+      <summary>Will I get calls or emails?</summary>
+      <p>You may. Agents or carriers use the contact details you submit to send you quotes.</p>
+    </details>
+    <details>
+      <summary>Is it available in every state?</summary>
+      <p>Not always. Availability and rates vary by state and by driver.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Legal">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/do-not-sell.html">Do Not Sell or Share My Personal Information</a>
+    </nav>
+    <p>This website is an independent advertising and quote-comparison resource. It is not an insurance company, agent, or carrier, and is not affiliated with or endorsed by any government agency. Quotes are provided by licensed insurance agents or carriers in a partner network.</p>
+    <p>Savings, rates and availability vary by driver and by state and are not guaranteed. Not available in all states. You are under no obligation to purchase any insurance offered to you. For U.S. residents 18 and older only.</p>
+    <p>&copy; 2026 YOUR COMPANY NAME. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn" data-go href="https://YOUR-TRACKING-DOMAIN/?oid=10268&amp;affid=YOUR_AFFID">Compare auto quotes</a>
+</div>
+
+<script>
+/* Appends a sub ID to every button. Use page.html?s=ig_renewal to tag the source. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var s=(q.get("s")||"ig_renewal").replace(/[^\w-]/g,"").slice(0,40);
+  document.querySelectorAll("a[data-go]").forEach(function(a){
+    a.href=a.getAttribute("href")+"&sub1="+encodeURIComponent(s);
+  });
+})();
+</script>
+</body>
+</html>
